@@ -34,12 +34,6 @@ jobs:
           server-id: github
           server-username: GH_PACKAGES_USERNAME
           server-password: GH_PACKAGES_TOKEN
-        env:
-          GH_PACKAGES_USERNAME: ${{ github.actor }}
-          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Make Maven Wrapper executable
-        run: chmod +x mvnw
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -49,7 +43,10 @@ jobs:
           queries: security-extended
 
       - name: Build with Maven
-        run: ./mvnw -B -ntp -DskipTests package
+        run: mvn -B -ntp -DskipTests package
+        env:
+          GH_PACKAGES_USERNAME: ${{ github.actor }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
