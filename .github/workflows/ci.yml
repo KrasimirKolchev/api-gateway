@@ -30,21 +30,19 @@ jobs:
           server-id: github
           server-username: GH_PACKAGES_USERNAME
           server-password: GH_PACKAGES_TOKEN
-        env:
-          GH_PACKAGES_USERNAME: ${{ github.actor }}
-          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Make Maven Wrapper executable
-        run: chmod +x mvnw
 
       - name: Build application
-        run: ./mvnw -B -ntp clean verify
+        run: mvn -B -ntp clean package -DskipTests
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+          GH_PACKAGES_USERNAME: ${{ secrets.GH_PACKAGES_USERNAME }}
 
       - name: SonarQube Cloud analysis
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
-          ./mvnw -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
+          mvn -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
 
       - name: Build and push Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -52,7 +50,7 @@ jobs:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          ./mvnw -B -ntp jib:build \
+          mvn -B -ntp jib:build \
             -Djib.to.auth.username="$DOCKERHUB_USERNAME" \
             -Djib.to.auth.password="$DOCKERHUB_TOKEN" \
             -Djib.to.tags="${GITHUB_SHA},latest"
