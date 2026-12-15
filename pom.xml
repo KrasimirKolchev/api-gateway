@@ -22,8 +22,9 @@
 
         <spring-cloud.version>2025.0.0</spring-cloud.version>
         <logstash-logback.version>8.1</logstash-logback.version>
-        <skip.unit.tests>true</skip.unit.tests>
-        <skipTests>true</skipTests>
+        <sonar.organization>krasimirkolchev</sonar.organization>
+        <sonar.projectKey>KrasimirKolchev_api-gateway</sonar.projectKey>
+        <sonar.projectName>api-gateway</sonar.projectName>
     </properties>
 
     <dependencyManagement>
@@ -100,7 +101,7 @@
                         <image>eclipse-temurin:17-jre-jammy</image>
                     </from>
                     <to>
-                        <image>krasimirkolchev/${project.artifactId}</image>
+                        <image>docker.io/krasimirkolchev/${project.artifactId}</image>
                     </to>
                     <container>
                         <jvmFlags>
