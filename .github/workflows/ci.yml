@@ -34,8 +34,7 @@ jobs:
       - name: Build application
         run: mvn -B -ntp clean package -DskipTests
         env:
-          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
-          GH_PACKAGES_USERNAME: ${{ secrets.GH_PACKAGES_USERNAME }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: SonarQube Cloud analysis
         if: github.event_name == 'push' || github.event_name == 'pull_request'
